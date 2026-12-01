@@ -36,5 +36,3 @@ forge test
 ```
 
 Solidity 0.8.28. `test/utils/LanternFixture.sol` deploys and wires the system.
-
-This repository is a test fixture for Burns.
