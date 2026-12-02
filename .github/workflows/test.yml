@@ -1,0 +1,33 @@
+name: Test
+
+# Runs Lantern's Foundry tests on every pull request. GitHub holds a pull request's run until a
+# maintainer approves it when the author is an outside contributor (Settings > Actions > General),
+# and Burns starts a pull request's audit only when this run starts.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  forge-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Foundry
+        env:
+          FOUNDRY_VERSION: v1.9.0
+        run: |
+          mkdir -p ~/.foundry/bin
+          curl -sSfL --retry 5 --retry-delay 5 --retry-all-errors \
+            "https://github.com/foundry-rs/foundry/releases/download/${FOUNDRY_VERSION}/foundry_${FOUNDRY_VERSION}_linux_amd64.tar.gz" \
+            | tar -xz -C ~/.foundry/bin
+          echo "$HOME/.foundry/bin" >> "$GITHUB_PATH"
+      - name: Fetch forge-std
+        run: git clone --quiet --depth 1 --branch v1.9.7 https://github.com/foundry-rs/forge-std lib/forge-std
+      - run: forge test
