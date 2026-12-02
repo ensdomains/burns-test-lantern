@@ -107,7 +107,8 @@ contract LanternVault is ERC20 {
 
     /// @notice Sends what the vault holds beyond the buffer and the pending claims to the desk.
     function rebalance() external returns (uint256 toDesk) {
-        uint256 keep = (totalAssets() * BUFFER_BPS) / BPS + pendingTotal;
+        uint256 buffer = (totalAssets() * BUFFER_BPS) / BPS;
+        uint256 keep = buffer + pendingTotal;
         require(idle > keep, "LanternVault: nothing to send");
         toDesk = idle - keep;
         idle -= toDesk;
