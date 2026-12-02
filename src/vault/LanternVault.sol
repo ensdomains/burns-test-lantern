@@ -50,7 +50,8 @@ contract LanternVault is ERC20 {
 
     /// @notice USDL value backing the outstanding shares.
     function totalAssets() public view returns (uint256) {
-        return idle + deployed - pendingTotal;
+        uint256 gross = idle + deployed;
+        return gross - pendingTotal;
     }
 
     function convertToShares(uint256 assets) public view returns (uint256) {
