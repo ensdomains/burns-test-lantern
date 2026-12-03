@@ -130,6 +130,12 @@ contract LanternVault is ERC20 {
         emit Returned(assets);
     }
 
+    /// @notice Brings `idle` in line with the USDL the vault holds, so that USDL sent to the vault
+    /// directly counts for the shareholders.
+    function sync() external {
+        idle = asset.balanceOf(address(this));
+    }
+
     function flashFee(uint256 amount) public pure returns (uint256) {
         return (amount * FLASH_FEE_BPS) / BPS;
     }
