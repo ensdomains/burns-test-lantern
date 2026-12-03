@@ -112,8 +112,7 @@ contract LanternLocker {
 
     function _settle(address account) internal {
         uint256 perShare = bonusPerShare;
-        uint256 accrued = perShare - bonusPaidPerShare[account];
+        bonusOwed[account] += (locked[account] * (perShare - bonusPaidPerShare[account])) / ONE;
         bonusPaidPerShare[account] = perShare;
-        bonusOwed[account] += (locked[account] * accrued) / ONE;
     }
 }
