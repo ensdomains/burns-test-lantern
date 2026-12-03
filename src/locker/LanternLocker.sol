@@ -95,10 +95,7 @@ contract LanternLocker {
     function slash(address account, uint256 amount) external {
         require(msg.sender == roles.operator(), "LanternLocker: not operator");
         _settle(account);
-        uint256 fromLocked = amount < locked[account]
-            ? amount
-            : locked[account];
-
+        uint256 fromLocked = amount < locked[account] ? amount : locked[account];
         uint256 fromUnlocking = amount - fromLocked;
         require(fromUnlocking <= unlocking[account], "LanternLocker: over the stake");
         locked[account] -= fromLocked;

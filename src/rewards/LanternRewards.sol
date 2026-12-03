@@ -33,7 +33,6 @@ contract LanternRewards {
     function claim() external returns (uint256 amount) {
         amount = allocated[msg.sender];
         require(amount > 0, "LanternRewards: nothing allocated");
-        // Cleared before the transfer, so a token with hooks cannot claim twice.
         allocated[msg.sender] = 0;
         unclaimed -= amount;
         require(token.transfer(msg.sender, amount), "LanternRewards: transfer failed");
