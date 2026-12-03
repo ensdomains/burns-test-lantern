@@ -130,8 +130,9 @@ contract LanternVault is ERC20 {
         emit Returned(assets);
     }
 
-    function flashFee(uint256 amount) public pure returns (uint256) {
-        return (amount * FLASH_FEE_BPS) / BPS;
+    function flashFee(uint256 amount) public pure returns (uint256 fee) {
+        fee = amount * FLASH_FEE_BPS;
+        fee /= BPS;
     }
 
     /// @notice Lends `amount` of the vault's USDL to `receiver` for the length of one call. The
