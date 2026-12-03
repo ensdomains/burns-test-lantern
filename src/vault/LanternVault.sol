@@ -122,7 +122,7 @@ contract LanternVault is ERC20 {
         emit Reported(deployed_);
     }
 
-    /// @notice The desk returns USDL to the vault.
+    /// @notice The desk returns USDL to the vault, which counts it as idle again.
     function returnFunds(uint256 assets) external onlyOperator {
         deployed -= assets;
         idle += assets;
