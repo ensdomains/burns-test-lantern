@@ -122,18 +122,12 @@ contract LanternVault is ERC20 {
         emit Reported(deployed_);
     }
 
-    /// @notice The desk returns USDL to the vault.
+    /// @notice The desk returns USDL to the vault, which counts it as idle again.
     function returnFunds(uint256 assets) external onlyOperator {
         deployed -= assets;
         idle += assets;
         require(asset.transferFrom(msg.sender, address(this), assets), "LanternVault: transfer failed");
         emit Returned(assets);
-    }
-
-    /// @notice Brings `idle` in line with the USDL the vault holds, so that USDL sent to the vault
-    /// directly counts for the shareholders.
-    function sync() external {
-        idle = asset.balanceOf(address(this));
     }
 
     function flashFee(uint256 amount) public pure returns (uint256) {
