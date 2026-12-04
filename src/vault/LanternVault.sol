@@ -50,8 +50,7 @@ contract LanternVault is ERC20 {
 
     /// @notice USDL value backing the outstanding shares.
     function totalAssets() public view returns (uint256) {
-        uint256 gross = idle + deployed;
-        return gross - pendingTotal;
+        return idle + deployed - pendingTotal;
     }
 
     function convertToShares(uint256 assets) public view returns (uint256) {
@@ -108,8 +107,7 @@ contract LanternVault is ERC20 {
 
     /// @notice Sends what the vault holds beyond the buffer and the pending claims to the desk.
     function rebalance() external returns (uint256 toDesk) {
-        uint256 buffer = (totalAssets() * BUFFER_BPS) / BPS;
-        uint256 keep = buffer + pendingTotal;
+        uint256 keep = (totalAssets() * BUFFER_BPS) / BPS + pendingTotal;
         require(idle > keep, "LanternVault: nothing to send");
         toDesk = idle - keep;
         idle -= toDesk;
